@@ -1,10 +1,11 @@
 return {
   {
     "stevearc/conform.nvim",
-    event = "BufWritePre", -- uncomment for format on save
+    event = "BufWritePre", -- format on save
     opts = require "configs.conform",
   },
 
+  -- lsp for syntax highlight
   {
     "neovim/nvim-lspconfig",
     config = function()
@@ -12,6 +13,7 @@ return {
     end,
   },
 
+  -- installed by :MasonInstallAll
   {
     "williamboman/mason.nvim",
     opts = {
@@ -19,17 +21,13 @@ return {
         "ansible-language-server",
         "bash-language-server",
         "clangd",
-        "cmake-language-server",
+        "dockerfile-language-server",
         "html-lsp",
         "json-lsp",
         "lua-language-server",
         "python-lsp-server",
         "stylua",
         "yaml-language-server",
-        -- web dev
-        "css-lsp",
-        "html-lsp",
-        "json-lsp",
         -- shell
         "shfmt",
         "shellcheck",
@@ -56,24 +54,6 @@ return {
       },
     },
   },
-  -- lsp for syntax highlight
-  {
-    "neovim/nvim-lspconfig",
-    config = function()
-      require "configs.lspconfig"
-    end,
-  },
-
-  -- outline for symbols
-  -- {
-  --   "simrat39/symbols-outline.nvim",
-  --   lazy = false,
-  --   config = function()
-  --     require("symbols-outline").setup {
-  --       lsp_blacklist = { "jsonls", "yamlls" },
-  --     }
-  --   end,
-  -- },
 
   -- smooth scrolling
   {
@@ -94,15 +74,18 @@ return {
   },
 
   -- cursorline highlight, highlight same keywords as cursor
-  { "RRethy/vim-illuminate" },
+  {
+    "RRethy/vim-illuminate",
+    event = "BufReadPost",
+    config = function()
+      require("illuminate").configure {}
+    end,
+  },
 
   -- diff view
   {
     "sindrets/diffview.nvim",
-    dependencies = {
-      { "nvim-lua/plenary.nvim" },
-    },
-    after = "plenary.nvim",
+    dependencies = "nvim-lua/plenary.nvim",
     cmd = {
       "DiffviewOpen",
       "DiffviewFileHistory",
@@ -128,20 +111,6 @@ return {
     end,
   },
 
-  -- pretty fold
-  {
-    "anuvyklack/pretty-fold.nvim",
-    lazy = false,
-    config = function()
-      require("pretty-fold").setup()
-    end,
-  },
-
-  -- source code analysis and navigation tool
-  {
-    "ray-x/guihua.lua",
-    build = "cd lua/fzy && make",
-  },
   -- show lsp signature while typing functions and arguments
   {
     "ray-x/lsp_signature.nvim",
@@ -152,54 +121,6 @@ return {
       }
     end,
   },
-  -- lsp references/definitions navigator
-  -- {
-  --   "ray-x/navigator.lua",
-  --   lazy = false,
-  --   after = "nvim-lspconfig",
-  --   config = function()
-  --     require("navigator").setup {
-  --       lsp = {
-  --         -- need to disable lsp here, as mason will install and handle it
-  --         disable_lsp = { "all" },
-  --         -- format on save will cause issues if the code is not compatible, like windows c programs
-  --         format_on_save = false,
-  --         document_highlight = false, -- LSP reference highlight
-  --         disply_diagnostic_qf = false,
-  --         tsserver = {
-  --           filetypes = { "json", "yaml" }, -- Disable for Json as the lsp does not have codelens
-  --         },
-  --         diagnostic = {
-  --           underline = true,
-  --           virtual_text = true, -- show virtual for diagnostic message
-  --           update_in_insert = false, -- update diagnostic message in insert mode
-  --         },
-  --       },
-  --     }
-  --   end,
-  -- },
-
-  -- new UI stuff, like popup cmdline window, and notifications
---  {
---    "folke/noice.nvim",
---    lazy = false,
---    dependencies = {
---      "MunifTanjim/nui.nvim",
---    },
---    after = {
---      "nui.nvim",
---      "nvim-lspconfig",
---    },
---    config = function()
---      require("noice").setup {
---        presets = { inc_rename = true },
---        lsp = {
---          signature = { enabled = false },
---          hover = { enabled = false },
---        },
---      }
---    end,
---  },
 
   -- highlights for TODO: and stuff
   {
@@ -211,15 +132,11 @@ return {
     end,
   },
 
-  -- themes
-  { "EdenEast/nightfox.nvim" },
-
   -- context
   {
     "nvim-treesitter/nvim-treesitter-context",
     lazy = false,
     dependencies = "nvim-treesitter/nvim-treesitter",
-    after = "nvim-treesitter",
     config = function()
       require("treesitter-context").setup {}
     end,
@@ -240,17 +157,6 @@ return {
     lazy = false,
   },
 
-  -- sidebar cursor animation
-  -- {
-  --   "gen740/SmoothCursor.nvim",
-  --   lazy = false,
-  --   config = function()
-  --     require("smoothcursor").setup {
-  --       fancy = { enable = true },
-  --     }
-  --   end,
-  -- },
-
   -- hex editor
   {
     "RaafatTurki/hex.nvim",
@@ -266,18 +172,6 @@ return {
     lazy = false,
     config = function()
       require("oil").setup()
-    end,
-  },
-
-  -- pets
-  {
-    "giusgad/pets.nvim",
-    dependencies = {
-      { "MunifTanjim/nui.nvim" },
-      { "giusgad/hologram.nvim" },
-    },
-    config = function()
-      require("pets").setup()
     end,
   },
 

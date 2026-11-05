@@ -4,18 +4,12 @@
 ---@type ChadrcConfig
 local M = {}
 
--- Path to overriding theme and highlights files
-local highlights = require "highlights"
-
 M.ui = {
-  hl_override = highlights.override,
-  hl_add = highlights.add,
   statusline = {
     theme = "default", -- default/vscode/vscode_colored/minimal
     -- default/round/block/arrow separators work only for default statusline theme
     -- round and block will work for minimal theme only
     separator_style = "block",
-    overriden_modules = nil,
   },
   tabufline = {
     enabled = true,
@@ -40,7 +34,6 @@ M.ui = {
   telescope = {
     style = "bordered", -- borderless / bordered
   },
-  transparency = false,
   -- cmp themeing
   cmp = {
     icons = true,
@@ -58,6 +51,7 @@ M.base46 = {
   hl_override = {
     Comment = { italic = true },
     ["@comment"] = { italic = true },
+    NvimTreeOpenedFolderName = { fg = "green", bold = true },
   },
 }
 

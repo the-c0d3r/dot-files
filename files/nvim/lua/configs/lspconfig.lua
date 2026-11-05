@@ -1,7 +1,7 @@
--- load defaults i.e lua_lsp
+-- load defaults i.e lua_ls
 require("nvchad.configs.lspconfig").defaults()
 
--- EXAMPLE
+-- servers installed via mason (plugins/init.lua)
 local servers = {
   "ansiblels",
   "bashls",
@@ -10,7 +10,7 @@ local servers = {
   "dockerls",
   "html",
   "jsonls",
-  "luau_lsp",
+  "yamlls",
   "pylsp",
 }
 vim.lsp.enable(servers)
