@@ -48,7 +48,14 @@
       tmns = "tmux new -s";
       tmkl = "tmux kill-session -t";
 
-      # git aliases
+      # git aliases (g to grmc and glol kept from the oh-my-zsh git plugin; gcm is a function below)
+      g = "git";
+      gb = "git branch";
+      gco = "git checkout";
+      gcmsg = "git commit --message";
+      gl = "git pull";
+      grmc = "git rm --cached";
+      glol = "git log --graph --pretty='%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)<%an>%Creset'";
       gs = "git status";
       ga = "git add";
       gdh = "git diff HEAD"; # see what's the uncommited changes
@@ -66,11 +73,10 @@
 
     oh-my-zsh = {
       enable = true;
+      # skip compaudit's permission scan of completion dirs (Nix store paths are read-only)
+      extraConfig = "ZSH_DISABLE_COMPFIX=true";
       plugins = [
-        "git"
         "sudo"
-        "docker"
-        "python"
         "vi-mode"
         "autojump"
         "colored-man-pages"
@@ -96,6 +102,11 @@
           sshpath="$2"
 
           fswatch -o "$dirname" -e ".venv" -e "*venv" | while read f; do rsync --exclude=".venv" --exclude="venv" -av "$dirname/" "$sshpath/"; done;
+      }
+
+      # check out main, or master if the repo has no main
+      function gcm() {
+          if git show-ref -q --verify refs/heads/main; then git checkout main; else git checkout master; fi
       }
 
       function lineprof() {

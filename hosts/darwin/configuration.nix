@@ -35,7 +35,13 @@
   };
 
   # Create /etc/zshrc that loads the nix-darwin environment.
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    # skip the system zshrc's duplicate setup: oh-my-zsh runs compinit, starship sets the prompt
+    enableCompletion = false;
+    enableBashCompletion = false;
+    promptInit = "";
+  };
 
   # Homebrew on PATH after the Nix profiles so Nix copies win; static, no `brew shellenv` eval
   environment.systemPath = lib.mkOrder 1100 [
