@@ -63,6 +63,7 @@
       "slack" # chat
       "mos" # smooth scroll + reverse direction
       "shortcat" # shortcut everything
+      "dozer" # menubar manager
     ];
   };
 
