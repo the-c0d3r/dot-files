@@ -7,28 +7,29 @@
 
 let
   nova = "${pkgs.tmuxPlugins.tmux-nova}/share/tmux-plugins/tmux-nova/nova.tmux";
+  # hex must be lowercase: tmux expands styles as formats, so "#F3…" becomes #F (window flags)
   palettes = {
     # Everforest Light Soft
     light = {
-      bg = "#EAE4CA";
-      fg = "#5C6A72";
-      base = "#F3EAD3";
-      dim = "#E5DFC5";
-      border = "#D3C6AA";
-      green = "#8DA101";
-      purple = "#DF69BA";
-      blue = "#3A94C5";
+      bg = "#eae4ca";
+      fg = "#5c6a72";
+      base = "#f3ead3";
+      dim = "#e5dfc5";
+      border = "#d3c6aa";
+      green = "#8da101";
+      purple = "#df69ba";
+      blue = "#3a94c5";
     };
     # Everforest Dark Medium
     dark = {
-      bg = "#343F44";
-      fg = "#D3C6AA";
-      base = "#2D353B";
-      dim = "#3D484D";
+      bg = "#343f44";
+      fg = "#d3c6aa";
+      base = "#2d353b";
+      dim = "#3d484d";
       border = "#475258";
-      green = "#A7C080";
-      purple = "#D699B6";
-      blue = "#7FBBB3";
+      green = "#a7c080";
+      purple = "#d699b6";
+      blue = "#7fbbb3";
     };
   };
   novaTheme =
