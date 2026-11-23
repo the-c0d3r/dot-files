@@ -15,6 +15,7 @@
     settings = {
       enter_accept = true;
       keymap_mode = "auto";
+      store_failed = false;
     };
     flags = [ "--disable-up-arrow" ];
   };
