@@ -23,10 +23,12 @@
           vscodevim.vim # vim emulation plugin
           myriad-dreamin.tinymist # typst plugin
           jnoortheen.nix-ide # nix language support
+          detachhead.basedpyright # python language server
           ms-python.python # python
           ms-python.debugpy # python debugger
           redhat.vscode-yaml # yaml
           tamasfe.even-better-toml # toml
+
         ]
         ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
           {
