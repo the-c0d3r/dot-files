@@ -42,9 +42,9 @@
             "Thus-MacBook-Pro.local"
           ];
         };
-        "claude-config" = {
-          id = "claude-config";
-          path = "${config.home.homeDirectory}/.claude";
+        "claude-sandbox-kit-private" = {
+          id = "claude-sandbox-kit-private";
+          path = "${config.home.homeDirectory}/syncthing/claude-sandbox-kit-private";
           devices = [
             "codelab-nas"
             "Thus-MacBook-Pro.local"
