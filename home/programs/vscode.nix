@@ -48,10 +48,10 @@
           }
         ];
       userSettings = {
-        "workbench.colorTheme" = "Everforest Light"; # fallback before OS theme is detected
+        "workbench.colorTheme" = "Light Modern"; # fallback before OS theme is detected
         "window.autoDetectColorScheme" = true; # follow macOS light/dark appearance
         "workbench.preferredDarkColorTheme" = "Everforest Dark";
-        "workbench.preferredLightColorTheme" = "Everforest Light";
+        "workbench.preferredLightColorTheme" = "Light Modern";
         "workbench.list.openMode" = "doubleClick";
         "workbench.startupEditor" = "none"; # skip welcome tab on launch
 
