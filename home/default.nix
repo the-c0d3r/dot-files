@@ -41,5 +41,7 @@
     LC_ALL = "en_US.UTF-8";
   };
 
+  home.sessionPath = [ "${config.home.homeDirectory}/.local/bin" ];
+
   programs.home-manager.enable = true;
 }
