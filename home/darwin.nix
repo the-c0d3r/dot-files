@@ -34,7 +34,6 @@ in
   ];
 
   home.file = {
-    ".config/karabiner/karabiner.json".source = ../files/karabiner/karabiner.json;
     ".config/yabai/scripts/cycle_layouts.sh".source = cycleLayouts;
   };
 
@@ -53,6 +52,5 @@ in
     iproute2mac # ip command shim
 
     # GUI apps (self-updating ones are Homebrew casks, see hosts/darwin/configuration.nix)
-    karabiner-elements # keyboard shortcut editor
   ];
 }
